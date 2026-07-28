@@ -187,7 +187,7 @@ public sealed class GitBranchDiscoveryTests : LoggingFolderCleanupTestBase
 
         IReadOnlyList<string> branches = discovery.FindBranches(repo);
 
-        Assert.Contains(expected: headBranchName, collection: branches);
+        Assert.Contains(expected: headBranchName, collection: branches, comparer: StringComparer.Ordinal);
     }
 
     [Fact]
