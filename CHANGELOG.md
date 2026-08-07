@@ -44,7 +44,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.Test to 6.3.6.2484
 - Dependencies - Updated LibGit2Sharp to 0.32.0
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.31.0.145097
-- Dependencies - Updated Meziantou.Analyzer to 3.0.138
+- Dependencies - Updated Meziantou.Analyzer to 3.0.139
 ### Deprecated
 ### Removed
 ### Deployment Changes
