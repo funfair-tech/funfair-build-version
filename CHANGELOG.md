@@ -33,7 +33,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.7.23
 - Dependencies - Updated Philips.CodeAnalysis.DuplicateCodeAnalyzer to 2.0.0
 - Dependencies - Updated Philips.CodeAnalysis.MaintainabilityAnalyzers to 2.0.0
-- Dependencies - Updated Roslynator.Analyzers to 4.15.0
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.158.1892
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.3.6.2484
 - Dependencies - Updated Microsoft.Extensions to 10.0.10
@@ -45,6 +44,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated LibGit2Sharp to 0.32.0
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.31.0.145097
 - Dependencies - Updated Meziantou.Analyzer to 3.0.141
+- Dependencies - Updated Roslynator.Analyzers to 4.16.0
 ### Deprecated
 ### Removed
 ### Deployment Changes
