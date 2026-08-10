@@ -36,7 +36,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.158.1892
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.3.6.2484
 - Dependencies - Updated Microsoft.Extensions to 10.0.10
-- Dependencies - Updated NSubstitute to 6.0.0
 - Dependencies - Updated NuGet to 7.6.0
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.11.2216
 - Removed InternalsVisibleTo usage from FunFair.BuildVersion and FunFair.BuildVersion.GitTagBuildNumber, widening the public surface of Program, GitUrlProtocolRegex and the BuildTagNumber HTTP test seam so tests no longer rely on cross-assembly internals access
@@ -45,6 +44,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.31.0.145097
 - Dependencies - Updated Meziantou.Analyzer to 3.0.141
 - Dependencies - Updated Roslynator.Analyzers to 4.16.0
+- Dependencies - Updated NSubstitute to 6.1.0
 ### Deprecated
 ### Removed
 ### Deployment Changes
