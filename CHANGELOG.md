@@ -37,7 +37,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated LibGit2Sharp to 0.32.0
 - Dependencies - Updated Roslynator.Analyzers to 4.16.0
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.32.0.713
-- Dependencies - Updated FunFair.Test to 6.3.7.2568
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.3.7.2568
 - Dependencies - Updated NSubstitute to 6.2.0
 - SDK - Updated DotNet SDK to 10.0.400
@@ -45,6 +44,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated NuGet to 7.9.0
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.12.2288
 - Dependencies - Updated Meziantou.Analyzer to 3.0.151
+- Dependencies - Updated FunFair.Test to 6.3.8.2585
 ### Deprecated
 ### Removed
 ### Deployment Changes
