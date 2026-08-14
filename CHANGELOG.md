@@ -33,7 +33,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Philips.CodeAnalysis.DuplicateCodeAnalyzer to 2.0.0
 - Dependencies - Updated Philips.CodeAnalysis.MaintainabilityAnalyzers to 2.0.0
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.158.1892
-- Dependencies - Updated FunFair.CodeAnalysis to 7.2.11.2216
 - Removed InternalsVisibleTo usage from FunFair.BuildVersion and FunFair.BuildVersion.GitTagBuildNumber, widening the public surface of Program, GitUrlProtocolRegex and the BuildTagNumber HTTP test seam so tests no longer rely on cross-assembly internals access
 - Dependencies - Updated LibGit2Sharp to 0.32.0
 - Dependencies - Updated Roslynator.Analyzers to 4.16.0
@@ -45,6 +44,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Meziantou.Analyzer to 3.0.147
 - Dependencies - Updated Microsoft.Extensions to 10.0.11
 - Dependencies - Updated NuGet to 7.9.0
+- Dependencies - Updated FunFair.CodeAnalysis to 7.2.12.2288
 ### Deprecated
 ### Removed
 ### Deployment Changes
