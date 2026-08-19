@@ -11,6 +11,17 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 
 ## [Unreleased]
 ### Security
+### Added
+### Fixed
+### Changed
+### Deprecated
+### Removed
+### Deployment Changes
+<!--
+Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
+-->
+## [6.2.19] - 2026-08-19
+### Security
 - Updated Microsoft.Extensions packages to 10.0.9 and dropped .NET 9 support to resolve CVE-2026-32175, CVE-2026-32178, and CVE-2026-42899
 ### Added
 - Added unit tests for FunFair.BuildVersion to increase code coverage to 100%
@@ -47,12 +58,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated xunit.v3 to 4.0.0
 - Dependencies - Updated Roslynator.Analyzers to 4.16.1
 - Dependencies - Updated Meziantou.Analyzer to 3.0.165
-### Deprecated
-### Removed
-### Deployment Changes
-<!--
-Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
--->
+
 ## [6.2.18] - 2026-03-11
 ### Changed
 - Dependencies - Updated xunit.analyzers to 1.23.0
