@@ -23,7 +23,7 @@ public sealed class BuildTagNumberTests : TestBase
     [InlineData(HttpStatusCode.NotFound, null)]
     [InlineData(HttpStatusCode.OK, "null")]
     [InlineData(HttpStatusCode.OK, "[]")]
-    public async ValueTask WhenGetReturnsNoTagsShouldStartAtOne(HttpStatusCode getStatusCode, string? getJson)
+    public async ValueTask WhenGetReturnsNoTagsShouldStartAtOneAsync(HttpStatusCode getStatusCode, string? getJson)
     {
         using TestHttpMessageHandler handler = new();
 
@@ -125,7 +125,7 @@ public sealed class BuildTagNumberTests : TestBase
     [Theory]
     [InlineData(HttpStatusCode.Conflict)]
     [InlineData(HttpStatusCode.UnprocessableContent)]
-    public async ValueTask WhenPostExceedsMaxAttemptsShouldThrow(HttpStatusCode retryStatusCode)
+    public async ValueTask WhenPostExceedsMaxAttemptsShouldThrowAsync(HttpStatusCode retryStatusCode)
     {
         const string json = "[]";
 

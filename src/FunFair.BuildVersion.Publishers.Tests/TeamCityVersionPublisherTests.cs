@@ -14,7 +14,7 @@ public sealed class TeamCityVersionPublisherTests : TestBase
     [Theory]
     [InlineData(null)]
     [InlineData("   ")]
-    public void PublishWhenTeamCityVersionNotPresent_ShouldNotWriteToConsole(string? envValue)
+    public static void PublishWhenTeamCityVersionNotPresent_ShouldNotWriteToConsole(string? envValue)
     {
         using EnvironmentVariableScope scope = new(variableName: ENV_VAR_NAME, value: envValue);
         using ConsoleCapture capture = new();

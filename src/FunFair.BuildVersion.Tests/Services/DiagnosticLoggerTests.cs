@@ -272,7 +272,7 @@ public sealed class DiagnosticLoggerTests : TestBase
     [InlineData(LogLevel.Warning, true)]
     [InlineData(LogLevel.Error, true)]
     [InlineData(LogLevel.Critical, true)]
-    public void IsEnabledReturnsExpectedValue(LogLevel logLevel, bool expected)
+    public static void IsEnabledReturnsExpectedValue(LogLevel logLevel, bool expected)
     {
         DiagnosticLogger logger = new(warningsAsErrors: false);
 

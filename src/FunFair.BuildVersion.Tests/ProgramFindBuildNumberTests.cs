@@ -13,7 +13,7 @@ public sealed class ProgramFindBuildNumberTests : TestBase
     [InlineData(1)]
     [InlineData(42)]
     [InlineData(int.MaxValue)]
-    public void PositiveCommandLineValueIsReturnedDirectly(int buildNumber)
+    public static void PositiveCommandLineValueIsReturnedDirectly(int buildNumber)
     {
         int result = FunFair.BuildVersion.Program.FindBuildNumber(buildNumber);
 
@@ -41,7 +41,7 @@ public sealed class ProgramFindBuildNumberTests : TestBase
     [InlineData(-1)]
     [InlineData(-5)]
     [InlineData(int.MinValue)]
-    public void NonPositiveCommandLineReturnsZeroWhenEnvironmentVariableNotSet(int buildNumber)
+    public static void NonPositiveCommandLineReturnsZeroWhenEnvironmentVariableNotSet(int buildNumber)
     {
         int result = RunWithBuildNumberEnvVar(
             value: null,
@@ -54,7 +54,7 @@ public sealed class ProgramFindBuildNumberTests : TestBase
     [Theory]
     [InlineData("not-a-number")]
     [InlineData("   ")]
-    public void UnparseableEnvironmentVariableReturnsZero(string envVarValue)
+    public static void UnparseableEnvironmentVariableReturnsZero(string envVarValue)
     {
         int result = RunWithBuildNumberEnvVar(
             value: envVarValue,

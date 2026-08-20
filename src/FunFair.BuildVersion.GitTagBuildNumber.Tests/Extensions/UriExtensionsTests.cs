@@ -13,7 +13,7 @@ public sealed class UriExtensionsTests : TestBase
     [InlineData("ftp://example.com", false)]
     [InlineData("ssh://example.com", false)]
     [InlineData("file:///some/path", false)]
-    public void IsHttpShouldReturnExpectedResult(string uriString, bool expected)
+    public static void IsHttpShouldReturnExpectedResult(string uriString, bool expected)
     {
         Uri uri = new(uriString);
 

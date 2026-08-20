@@ -20,7 +20,7 @@ public sealed class BranchClassificationTests : TestBase
     [InlineData("", "", "refs/pull/77/head")]
     [InlineData("", "", "release-test/1.0.1")]
     [InlineData("", "", "release-test/package/1.0.1")]
-    public void ShouldNotBeConsideredRelease(string suffix, string package, string branchName)
+    public static void ShouldNotBeConsideredRelease(string suffix, string package, string branchName)
     {
         IBranchClassification branchClassification = Configure(suffix: suffix, package: package);
 
@@ -59,7 +59,7 @@ public sealed class BranchClassificationTests : TestBase
     [InlineData("test", "banana", "hotfix-test/banana/2", "2.0.0.0")]
     [InlineData("test", "banana", "hotfix-test/banana/3.7", "3.7.0.0")]
     [InlineData("test", "banana", "hotfix-test/banana/4.2.1", "4.2.1.0")]
-    public void ShouldBeConsideredRelease(
+    public static void ShouldBeConsideredRelease(
         string suffix,
         string package,
         string branchName,
@@ -80,7 +80,7 @@ public sealed class BranchClassificationTests : TestBase
     [InlineData("test", "", "refs/pull/77/head", 77)]
     [InlineData("", "banana", "refs/pull/77/head", 77)]
     [InlineData("test", "banana", "refs/pull/77/head", 77)]
-    public void ShouldBeConsideredAPullRequest(
+    public static void ShouldBeConsideredAPullRequest(
         string suffix,
         string package,
         string branchName,
@@ -107,7 +107,7 @@ public sealed class BranchClassificationTests : TestBase
     [InlineData("", "", "release/1")]
     [InlineData("", "", "release/1.0")]
     [InlineData("", "", "release/1.0.1")]
-    public void ShouldNotBeConsideredAPullRequest(string suffix, string package, string branchName)
+    public static void ShouldNotBeConsideredAPullRequest(string suffix, string package, string branchName)
     {
         IBranchClassification branchClassification = Configure(suffix: suffix, package: package);
 
