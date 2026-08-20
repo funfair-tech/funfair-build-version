@@ -12,7 +12,7 @@ public sealed class GitUrlProtocolRegexTests : TestBase
     [InlineData("git@github.com:org/repo", "github.com", "org/repo")]
     [InlineData("git@bitbucket.org:user/project.git", "bitbucket.org", "user/project")]
     [InlineData("anything@somehost:some/repo.git", "somehost", "some/repo")]
-    public void SshHostAndRepoShouldMatchValidSshUrls(string input, string expectedHost, string expectedRepo)
+    public static void SshHostAndRepoShouldMatchValidSshUrls(string input, string expectedHost, string expectedRepo)
     {
         Regex regex = GitUrlProtocolRegex.SshHostAndRepo();
 
@@ -27,7 +27,7 @@ public sealed class GitUrlProtocolRegexTests : TestBase
     [InlineData("https://github.com/org/repo")]
     [InlineData("not-a-url")]
     [InlineData("")]
-    public void SshHostAndRepoShouldNotMatchInvalidInput(string input)
+    public static void SshHostAndRepoShouldNotMatchInvalidInput(string input)
     {
         Regex regex = GitUrlProtocolRegex.SshHostAndRepo();
 
@@ -40,7 +40,7 @@ public sealed class GitUrlProtocolRegexTests : TestBase
     [InlineData("refs/tags/build-number-42", "42")]
     [InlineData("refs/tags/prefix-build-number-100", "100")]
     [InlineData("refs/tags/v1.0.0-build-number-7", "7")]
-    public void BuildNumbersFromTagShouldExtractBuildNumber(string input, string expectedBuildNumber)
+    public static void BuildNumbersFromTagShouldExtractBuildNumber(string input, string expectedBuildNumber)
     {
         Regex regex = GitUrlProtocolRegex.BuildNumbersFromTag();
 
@@ -53,7 +53,7 @@ public sealed class GitUrlProtocolRegexTests : TestBase
     [Theory]
     [InlineData("refs/tags/v1.0.0")]
     [InlineData("no-trailing-number")]
-    public void BuildNumbersFromTagShouldNotMatchTagsWithoutBuildNumber(string input)
+    public static void BuildNumbersFromTagShouldNotMatchTagsWithoutBuildNumber(string input)
     {
         Regex regex = GitUrlProtocolRegex.BuildNumbersFromTag();
 

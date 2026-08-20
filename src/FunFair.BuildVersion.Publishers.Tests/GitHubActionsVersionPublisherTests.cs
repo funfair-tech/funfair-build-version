@@ -14,7 +14,7 @@ public sealed class GitHubActionsVersionPublisherTests : TestBase
     [Theory]
     [InlineData(null)]
     [InlineData("")]
-    public void PublishWhenGithubEnvNotPresent_ShouldNotWriteToFile(string? envValue)
+    public static void PublishWhenGithubEnvNotPresent_ShouldNotWriteToFile(string? envValue)
     {
         using EnvironmentVariableScope scope = new(variableName: ENV_VAR_NAME, value: envValue);
 

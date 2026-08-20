@@ -60,7 +60,7 @@ public sealed class LoggerProxyTests : TestBase
     [InlineData(LogLevel.Warning, true)]
     [InlineData(LogLevel.Error, true)]
     [InlineData(LogLevel.Critical, true)]
-    public void IsEnabledDelegatesToUnderlyingLogger(LogLevel logLevel, bool underlyingResult)
+    public static void IsEnabledDelegatesToUnderlyingLogger(LogLevel logLevel, bool underlyingResult)
     {
         ILogger underlying = TestBase.GetSubstitute<ILogger>();
         underlying.IsEnabled(logLevel).Returns(underlyingResult);

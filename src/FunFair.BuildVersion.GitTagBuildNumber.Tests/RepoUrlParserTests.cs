@@ -12,7 +12,7 @@ public sealed class RepoUrlParserTests : TestBase
     [InlineData("https://github.com/org/sub/repo.git", "github.com", "org/sub/repo")]
     [InlineData("http://github.com/org/repo.git", "github.com", "org/repo")]
     [InlineData("http://github.com/org/repo", "github.com", "org/repo")]
-    public void HttpsUrlShouldReturnHttpProtocol(string url, string expectedHost, string expectedRepo)
+    public static void HttpsUrlShouldReturnHttpProtocol(string url, string expectedHost, string expectedRepo)
     {
         bool result = RepoUrlParser.TryParse(
             path: url,
@@ -32,7 +32,7 @@ public sealed class RepoUrlParserTests : TestBase
     [InlineData("git@github.com:org/repo", "github.com", "org/repo")]
     [InlineData("git@bitbucket.org:user/project.git", "bitbucket.org", "user/project")]
     [InlineData("git@gitlab.com:group/subgroup/repo.git", "gitlab.com", "group/subgroup/repo")]
-    public void SshUrlShouldReturnSshProtocol(string url, string expectedHost, string expectedRepo)
+    public static void SshUrlShouldReturnSshProtocol(string url, string expectedHost, string expectedRepo)
     {
         bool result = RepoUrlParser.TryParse(
             path: url,
@@ -51,7 +51,7 @@ public sealed class RepoUrlParserTests : TestBase
     [InlineData("ftp://example.com/repo")]
     [InlineData("ssh://example.com/repo")]
     [InlineData("file:///some/path")]
-    public void NonHttpAbsoluteUriShouldReturnFalse(string url)
+    public static void NonHttpAbsoluteUriShouldReturnFalse(string url)
     {
         bool result = RepoUrlParser.TryParse(
             path: url,
@@ -70,7 +70,7 @@ public sealed class RepoUrlParserTests : TestBase
     [InlineData("not-a-url")]
     [InlineData("just some text")]
     [InlineData("")]
-    public void UnrecognisedStringShouldReturnFalse(string input)
+    public static void UnrecognisedStringShouldReturnFalse(string input)
     {
         bool result = RepoUrlParser.TryParse(
             path: input,
