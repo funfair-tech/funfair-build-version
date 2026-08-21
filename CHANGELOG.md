@@ -16,6 +16,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Changed
 - Switched test projects from xunit.v3.mtp-v2 to the Native AOT-compatible xunit.v3.aot.mtp-v2 and bumped FunFair.Test.Common/FunFair.Test.Source.Generator to 6.4.0.2617
 - Dependencies - Updated Credfeto.Enumeration to 1.2.152.2216
+- Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.136.1515
 ### Deprecated
 ### Removed
 ### Deployment Changes
