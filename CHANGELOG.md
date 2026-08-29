@@ -23,7 +23,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.33.0.1635
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.160.1934
 - Restricted NuGet PackageReference asset flow (IncludeAssets) on non-analyzer packages to reduce build-time supply-chain risk, per meziantou.net guidance on limiting what NuGet packages can do
-- Dependencies - Updated Meziantou.Analyzer to 3.0.189
+- Dependencies - Updated Meziantou.Analyzer to 3.0.190
 ### Deprecated
 ### Removed
 ### Deployment Changes
