@@ -26,6 +26,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.Test to 6.4.3.2685
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.3.2685
 - Dependencies - Updated Meziantou.Analyzer to 3.0.203
+- Dependencies - Updated Nullable.Extended.Analyzer to 1.16.6891
 ### Deprecated
 ### Removed
 ### Deployment Changes
