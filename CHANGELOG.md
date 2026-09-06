@@ -24,9 +24,9 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Restricted NuGet PackageReference asset flow (IncludeAssets) on non-analyzer packages to reduce build-time supply-chain risk, per meziantou.net guidance on limiting what NuGet packages can do
 - Dependencies - Updated FunFair.Test to 6.4.3.2685
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.3.2685
-- Dependencies - Updated Meziantou.Analyzer to 3.0.203
 - Dependencies - Updated Nullable.Extended.Analyzer to 1.16.6891
 - Dependencies - Updated Credfeto.Enumeration to 1.2.153.2254
+- Dependencies - Updated Meziantou.Analyzer to 3.0.217
 ### Deprecated
 ### Removed
 ### Deployment Changes
