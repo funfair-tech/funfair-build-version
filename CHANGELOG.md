@@ -26,9 +26,9 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.137.1543
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.34.0.3385
 - Dependencies - Updated Microsoft.Extensions to 10.0.12
-- Dependencies - Updated Meziantou.Analyzer to 3.0.235
 - Dependencies - Updated FunFair.Test to 6.4.6.2749
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.6.2749
+- Dependencies - Updated Meziantou.Analyzer to 3.0.236
 ### Deprecated
 ### Removed
 ### Deployment Changes
