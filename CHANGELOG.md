@@ -28,9 +28,9 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Microsoft.Extensions to 10.0.12
 - Dependencies - Updated FunFair.Test to 6.4.6.2749
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.6.2749
-- Dependencies - Updated Meziantou.Analyzer to 3.0.255
 - Dependencies - Updated xunit.analyzers to 2.1.0
 - Dependencies - Updated xunit.v3 to 4.0.1
+- Dependencies - Updated Meziantou.Analyzer to 3.0.257
 ### Deprecated
 ### Removed
 ### Deployment Changes
