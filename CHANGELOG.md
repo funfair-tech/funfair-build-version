@@ -29,14 +29,15 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.6.2749
 - Dependencies - Updated xunit.analyzers to 2.1.0
 - Dependencies - Updated xunit.v3 to 4.0.1
-- Dependencies - Updated Meziantou.Analyzer to 3.0.257
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.138.1557
+- Dependencies - Updated Meziantou.Analyzer to 3.0.259
 ### Deprecated
 ### Removed
 ### Deployment Changes
 <!--
 Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
 -->
+
 ## [6.2.19] - 2026-08-19
 ### Security
 - Updated Microsoft.Extensions packages to 10.0.9 and dropped .NET 9 support to resolve CVE-2026-32175, CVE-2026-32178, and CVE-2026-42899
