@@ -61,9 +61,9 @@
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-xhfc-gr8f-ffwc" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\FunFair.BuildVersion.Detection\FunFair.BuildVersion.Detection.csproj" />
-    <ProjectReference Include="..\FunFair.BuildVersion.GitTagBuildNumber\FunFair.BuildVersion.GitTagBuildNumber.csproj" />
-    <ProjectReference Include="..\FunFair.BuildVersion.Publishers\FunFair.BuildVersion.Publishers.csproj" />
+    <ProjectReference Include="../FunFair.BuildVersion.Detection/FunFair.BuildVersion.Detection.csproj" />
+    <ProjectReference Include="../FunFair.BuildVersion.GitTagBuildNumber/FunFair.BuildVersion.GitTagBuildNumber.csproj" />
+    <ProjectReference Include="../FunFair.BuildVersion.Publishers/FunFair.BuildVersion.Publishers.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommandLineParser" Version="2.9.1" IncludeAssets="compile;runtime" />
