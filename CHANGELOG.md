@@ -16,7 +16,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Fixed backslash path separators in ProjectReference paths to satisfy the msbuild-path-separator check
 ### Changed
 - Switched test projects from xunit.v3.mtp-v2 to the Native AOT-compatible xunit.v3.aot.mtp-v2 and bumped FunFair.Test.Common/FunFair.Test.Source.Generator to 6.4.0.2617
-- Dependencies - Updated FunFair.CodeAnalysis to 7.2.13.2323
 - Dependencies - Updated CSharpIsNullAnalyzer to 0.2.19
 - Dependencies - Updated Roslynator.Analyzers to 5.0.0
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.160.1934
@@ -33,6 +32,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Microsoft.Sbom.Targets to 4.1.13
 - Dependencies - Updated Meziantou.Analyzer to 3.0.290
 - SDK - Updated DotNet SDK to 10.0.402
+- Dependencies - Updated FunFair.CodeAnalysis to 7.2.20.2501
 ### Deprecated
 ### Removed
 ### Deployment Changes
