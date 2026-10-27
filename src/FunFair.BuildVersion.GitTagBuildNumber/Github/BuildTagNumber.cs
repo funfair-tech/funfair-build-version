@@ -158,11 +158,18 @@ public static class BuildTagNumber
 
                     if (result.StatusCode == HttpStatusCode.UnprocessableContent)
                     {
-                        Console.WriteLine(
-                            $"Retrying updating to build number: {nextBuildNumber} (Attempt {attempts} of {MAX_ATTEMPTS})"
-                        );
                         ++attempts;
-                        await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+
+                        if (attempts < MAX_ATTEMPTS)
+                        {
+                            nextBuildNumber = await RereadNextBuildNumberAsync(
+                                context: context,
+                                previousBuildNumber: nextBuildNumber,
+                                attempts: attempts,
+                                httpClient: httpClient,
+                                cancellationToken: cancellationToken
+                            );
+                        }
 
                         continue;
                     }
@@ -184,6 +191,30 @@ public static class BuildTagNumber
         } while (attempts < MAX_ATTEMPTS);
 
         return CouldNotUpdateBuildNumberRetriesExceeded(nextBuildNumber: nextBuildNumber, maxAttempts: MAX_ATTEMPTS);
+    }
+
+    private static async ValueTask<int> RereadNextBuildNumberAsync(
+        GitHubContext context,
+        int previousBuildNumber,
+        int attempts,
+        HttpClient httpClient,
+        CancellationToken cancellationToken
+    )
+    {
+        Console.WriteLine(
+            $"Build number {previousBuildNumber} already exists - re-reading latest build number (Attempt {attempts} of {MAX_ATTEMPTS})"
+        );
+
+        await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
+
+        int latestBuildNumber = await GetCurrentAsync(
+            context: context,
+            httpClient: httpClient,
+            cancellationToken: cancellationToken
+        );
+
+        // The tag listing can lag behind ref creation, so never retry a number at or below the one just rejected.
+        return Math.Max(val1: latestBuildNumber + 1, val2: previousBuildNumber + 1);
     }
 
     private static StringContent BuildAddTagModel(in GitHubContext context, int nextBuildNumber)
