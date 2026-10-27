@@ -14,6 +14,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Added
 ### Fixed
 - Fixed backslash path separators in ProjectReference paths to satisfy the msbuild-path-separator check
+- Re-read the latest build-number tag when creating a build number tag fails because the number is already taken, so races with concurrent builds resolve on retry
 ### Changed
 - Switched test projects from xunit.v3.mtp-v2 to the Native AOT-compatible xunit.v3.aot.mtp-v2 and bumped FunFair.Test.Common/FunFair.Test.Source.Generator to 6.4.0.2617
 - Dependencies - Updated CSharpIsNullAnalyzer to 0.2.19
