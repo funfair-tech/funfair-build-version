@@ -33,9 +33,9 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated xunit.analyzers to 2.2.0
 - Dependencies - Updated xunit.v3 to 4.0.2
 - Dependencies - Updated Microsoft.Extensions to 10.0.13
-- Dependencies - Updated Meziantou.Analyzer to 3.0.316
 - SDK - Updated DotNet SDK to 10.0.403
 - Dependencies - Updated Nullable.Extended.Analyzer to 1.17.0
+- Dependencies - Updated Meziantou.Analyzer to 3.0.317
 ### Deprecated
 ### Removed
 ### Deployment Changes
