@@ -7,7 +7,7 @@ namespace FunFair.BuildVersion.Tests;
 [Collection("ProgramMainTests")]
 public sealed class ProgramFindBuildNumberTests : TestBase
 {
-    private const string BuildNumberEnvVar = "BUILD_NUMBER";
+    private const string BUILD_NUMBER_ENV_VAR = "BUILD_NUMBER";
 
     [Theory]
     [InlineData(1)]
@@ -74,17 +74,17 @@ public sealed class ProgramFindBuildNumberTests : TestBase
 
     private static int RunWithBuildNumberEnvVar(string? value, Func<int> act)
     {
-        string? previousValue = Environment.GetEnvironmentVariable(BuildNumberEnvVar);
+        string? previousValue = Environment.GetEnvironmentVariable(BUILD_NUMBER_ENV_VAR);
 
         try
         {
-            Environment.SetEnvironmentVariable(variable: BuildNumberEnvVar, value: value);
+            Environment.SetEnvironmentVariable(variable: BUILD_NUMBER_ENV_VAR, value: value);
 
             return act();
         }
         finally
         {
-            Environment.SetEnvironmentVariable(variable: BuildNumberEnvVar, value: previousValue);
+            Environment.SetEnvironmentVariable(variable: BUILD_NUMBER_ENV_VAR, value: previousValue);
         }
     }
 }
