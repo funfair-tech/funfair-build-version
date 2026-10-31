@@ -19,7 +19,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Changed
 - Switched test projects from xunit.v3.mtp-v2 to the Native AOT-compatible xunit.v3.aot.mtp-v2 and bumped FunFair.Test.Common/FunFair.Test.Source.Generator to 6.4.0.2617
 - Dependencies - Updated CSharpIsNullAnalyzer to 0.2.19
-- Dependencies - Updated Credfeto.Extensions.Linq to 1.0.160.1934
 - Restricted NuGet PackageReference asset flow (IncludeAssets) on non-analyzer packages to reduce build-time supply-chain risk, per meziantou.net guidance on limiting what NuGet packages can do
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.138.1557
 - Dependencies - Updated Microsoft.Sbom.Targets to 4.1.13
@@ -36,6 +35,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Microsoft.Extensions to 10.0.14
 - Dependencies - Updated Credfeto.Enumeration to 1.2.156.2472
 - Dependencies - Updated Meziantou.Analyzer to 3.0.318
+- Dependencies - Updated Credfeto.Extensions.Linq to 1.0.164.2139
 ### Deprecated
 ### Removed
 ### Deployment Changes

@@ -59,7 +59,7 @@
     <ProjectReference Include="../FunFair.BuildVersion.Interfaces/FunFair.BuildVersion.Interfaces.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Credfeto.Extensions.Linq" Version="1.0.160.1934" IncludeAssets="compile;runtime" />
+    <PackageReference Include="Credfeto.Extensions.Linq" Version="1.0.164.2139" IncludeAssets="compile;runtime" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.14" IncludeAssets="compile;runtime" />
   </ItemGroup>
   <ItemGroup>
