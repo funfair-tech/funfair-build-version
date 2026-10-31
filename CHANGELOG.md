@@ -22,7 +22,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Restricted NuGet PackageReference asset flow (IncludeAssets) on non-analyzer packages to reduce build-time supply-chain risk, per meziantou.net guidance on limiting what NuGet packages can do
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.138.1557
 - Dependencies - Updated Microsoft.Sbom.Targets to 4.1.13
-- Dependencies - Updated FunFair.CodeAnalysis to 7.2.20.2501
 - Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.12.1
 - Dependencies - Updated Roslynator.Analyzers to 5.0.1
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.35.0.4138
@@ -36,6 +35,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Enumeration to 1.2.156.2472
 - Dependencies - Updated Meziantou.Analyzer to 3.0.318
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.164.2139
+- Dependencies - Updated FunFair.CodeAnalysis to 7.2.22.2617
 ### Deprecated
 ### Removed
 ### Deployment Changes
