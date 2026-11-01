@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
@@ -86,16 +87,12 @@ public static class BuildTagNumber
                 return CouldNotRetrieveExistingBuildTags(result.StatusCode);
             }
 
-            await using (Stream stream = await result.Content.ReadAsStreamAsync(cancellationToken))
-            {
-                IReadOnlyList<GithubTagReference>? items = await JsonSerializer.DeserializeAsync(
-                    utf8Json: stream,
-                    jsonTypeInfo: GithubApiJsonSerializerContext.Default.IReadOnlyListGithubTagReference,
-                    cancellationToken: cancellationToken
-                );
+            IReadOnlyList<GithubTagReference>? items = await result.Content.ReadFromJsonAsync(
+                jsonTypeInfo: GithubApiJsonSerializerContext.Default.IReadOnlyListGithubTagReference,
+                cancellationToken: cancellationToken
+            );
 
-                return items is null ? 0 : ExtractVersionFromTags(items);
-            }
+            return items is null ? 0 : ExtractVersionFromTags(items);
         }
     }
 
@@ -141,7 +138,7 @@ public static class BuildTagNumber
 
         do
         {
-            using (StringContent stringContent = BuildAddTagModel(context: context, nextBuildNumber: nextBuildNumber))
+            using (JsonContent stringContent = BuildAddTagModel(context: context, nextBuildNumber: nextBuildNumber))
             {
                 using (
                     HttpResponseMessage result = await httpClient.PostAsync(
@@ -217,16 +214,15 @@ public static class BuildTagNumber
         return Math.Max(val1: latestBuildNumber + 1, val2: previousBuildNumber + 1);
     }
 
-    private static StringContent BuildAddTagModel(in GitHubContext context, int nextBuildNumber)
+    private static JsonContent BuildAddTagModel(in GitHubContext context, int nextBuildNumber)
     {
         GithubNewTagRef newTagRef = new($"refs/tags/{context.Prefix}build-number-{nextBuildNumber}", sha: context.Sha);
 
-        string content = JsonSerializer.Serialize(
-            value: newTagRef,
-            jsonTypeInfo: GithubApiJsonSerializerContext.Default.GithubNewTagRef
+        return JsonContent.Create(
+            inputValue: newTagRef,
+            jsonTypeInfo: GithubApiJsonSerializerContext.Default.GithubNewTagRef,
+            mediaType: new MediaTypeHeaderValue(MIME_TYPE)
         );
-
-        return new(content: content, encoding: Encoding.UTF8, new MediaTypeHeaderValue(MIME_TYPE));
     }
 
     [DoesNotReturn]
