@@ -36,6 +36,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.164.2139
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.141.1746
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.23.2624
+- Updated to .NET 11 (net11.0, global.json SDK, runtime-async) - #421
 ### Deprecated
 ### Removed
 ### Deployment Changes
