@@ -31,11 +31,11 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.Test to 6.4.7.2960
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.7.2960
 - Dependencies - Updated Microsoft.Extensions to 10.0.14
-- Dependencies - Updated Credfeto.Extensions.Linq to 1.0.164.2139
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.141.1746
 - Dependencies - Updated Meziantou.Analyzer to 3.0.320
 - Dependencies - Updated Credfeto.Enumeration to 1.2.157.2500
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.24.2629
+- Dependencies - Updated Credfeto.Extensions.Linq to 1.0.165.2159
 ### Deprecated
 ### Removed
 ### Deployment Changes
