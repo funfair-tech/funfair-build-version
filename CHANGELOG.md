@@ -12,6 +12,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ## [Unreleased]
 ### Security
 ### Added
+- Added a --self-test switch to buildversion that starts the tool far enough to prove it can run (loads dependencies, builds services and configuration) without doing any work, exiting 0 on success or non-zero with a one-line reason on stderr (#426)
 ### Fixed
 - Fixed backslash path separators in ProjectReference paths to satisfy the msbuild-path-separator check
 - Build number tag creation now re-reads the latest build-number tag and moves to the next free number when the number is already taken (HTTP 422), instead of retrying the same number, so concurrent builds no longer keep colliding on it (#408)
