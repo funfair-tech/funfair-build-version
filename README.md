@@ -83,9 +83,23 @@ Tag restrictions
   -b, --BuildNumber         (Default: -1) The build number (use BUILD_NUMBER envrionment variable)
   -s, --ReleaseSuffix       (Default: ) The release suffix
   -p, --Package             (Default: ) The package being released
+  --self-test               (Default: false) Check the tool can start, without touching the repository, and exit
   --help                    Display this help screen.
   --version                 Display version information.
 ```
+
+#### Checking the tool can start
+
+```shell
+dotnet buildversion --self-test
+```
+
+Starts the tool far enough to load its runtime and native dependencies (including libgit2) and build its services, then exits. It does not open the repository, look up a build number, read or write files, or use the network.
+
+* Exit code ``0``: the tool started successfully.
+* Exit code ``1``: start-up failed; a one-line reason is written to stderr.
+
+Use it after installing the tool (for example in a container image build) to catch a release that cannot start in that environment.
 
 #### Running without arguments
 
