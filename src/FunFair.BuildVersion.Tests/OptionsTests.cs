@@ -54,6 +54,14 @@ public sealed class OptionsTests : TestBase
     }
 
     [Fact]
+    public void DefaultSelfTestIsFalse()
+    {
+        Options options = new();
+
+        Assert.False(condition: options.SelfTest, userMessage: "SelfTest should default to false");
+    }
+
+    [Fact]
     public void TwoDefaultOptionsAreEqual()
     {
         Options first = new();

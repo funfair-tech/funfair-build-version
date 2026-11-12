@@ -46,4 +46,17 @@ public sealed record Options
 
     [Option(shortName: 'f', longName: "TagPrefix", Required = false, HelpText = "Git tag preifx", Default = "")]
     public string? GitTagPrefix { get; init; } = string.Empty;
+
+    [Option(
+        longName: "self-test",
+        Required = false,
+        HelpText = "Check the tool can start, without touching the repository, and exit",
+        Default = false
+    )]
+    [SuppressMessage(
+        category: "ReSharper",
+        checkId: "UnusedAutoPropertyAccessor.Global",
+        Justification = "Used by command line parser"
+    )]
+    public bool SelfTest { get; init; }
 }

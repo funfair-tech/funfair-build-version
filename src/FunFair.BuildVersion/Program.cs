@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using CommandLine;
@@ -35,6 +36,11 @@ public static class Program
 
     private static async Task<int> ParsedOkAsync(Options options)
     {
+        if (options.SelfTest)
+        {
+            return RunSelfTest(options: options, serviceProviderFactory: Setup);
+        }
+
         string workDir = Environment.CurrentDirectory;
 
         using (Repository repository = OpenRepository(workDir))
@@ -134,6 +140,33 @@ public static class Program
                 Console.WriteLine($"ERROR: {inner.GetType().FullName}");
                 Console.WriteLine($"ERROR: {inner.StackTrace}");
             }
+
+            return ERROR;
+        }
+    }
+
+    public static int RunSelfTest(Options options, Func<Options, IServiceProvider> serviceProviderFactory)
+    {
+        try
+        {
+            IServiceProvider serviceProvider = serviceProviderFactory(options);
+
+            _ = serviceProvider.GetRequiredService<IDiagnosticLogger>();
+            _ = serviceProvider.GetRequiredService<IVersionDetector>();
+            _ = serviceProvider.GetServices<IVersionPublisher>().ToArray();
+
+            // Calling into libgit2 forces its native library to load without opening a repository.
+            _ = GlobalSettings.Version.Features;
+
+            Console.WriteLine("Self-test passed");
+
+            return SUCCESS;
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine(
+                $"Self-test failed: {exception.GetType().Name}: {exception.Message.ReplaceLineEndings(" ")}"
+            );
 
             return ERROR;
         }
