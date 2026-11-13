@@ -57,7 +57,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="LibGit2Sharp" Version="0.32.0" IncludeAssets="all" />
-    <PackageReference Include="NuGet.Versioning" Version="7.9.0" IncludeAssets="compile;runtime" />
+    <PackageReference Include="NuGet.Versioning" Version="8.0.0" IncludeAssets="compile;runtime" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AsyncFixer" Version="2.1.0" PrivateAssets="All" ExcludeAssets="runtime" />
