@@ -24,7 +24,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Microsoft.Sbom.Targets to 4.1.13
 - Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.12.1
 - Dependencies - Updated Roslynator.Analyzers to 5.0.1
-- Dependencies - Updated SonarAnalyzer.CSharp to 10.35.0.4138
 - Dependencies - Updated Nullable.Extended.Analyzer to 1.19.0
 - Dependencies - Updated FunFair.Test to 6.4.7.2960
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.7.2960
@@ -38,6 +37,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Updated to .NET 11 (net11.0, global.json SDK, runtime-async) - #421
 - SDK - Updated DotNet SDK to 11.0.100
 - Dependencies - Updated Meziantou.Analyzer to 3.0.339
+- Dependencies - Updated SonarAnalyzer.CSharp to 10.36.0.15337
 ### Deprecated
 ### Removed
 ### Deployment Changes
