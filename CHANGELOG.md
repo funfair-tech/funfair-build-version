@@ -30,7 +30,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.165.2159
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.142.1766
 - Dependencies - Updated Credfeto.Enumeration to 1.2.158.2511
-- Dependencies - Updated FunFair.CodeAnalysis to 7.2.25.2636
 - Dependencies - Updated xunit.analyzers to 2.3.0
 - Dependencies - Updated xunit.v3 to 4.0.3
 - Updated to .NET 11 (net11.0, global.json SDK, runtime-async) - #421
@@ -39,6 +38,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.36.0.15337
 - Dependencies - Updated Microsoft.Extensions to 11.0.0
 - Dependencies - Updated NuGet to 8.0.0
+- Dependencies - Updated FunFair.CodeAnalysis to 7.2.26.2691
 ### Deprecated
 ### Removed
 ### Deployment Changes
