@@ -29,7 +29,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.Test.Source.Generator to 6.4.7.2960
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.165.2159
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.142.1766
-- Dependencies - Updated Credfeto.Enumeration to 1.2.158.2511
 - Dependencies - Updated xunit.analyzers to 2.3.0
 - Dependencies - Updated xunit.v3 to 4.0.3
 - Updated to .NET 11 (net11.0, global.json SDK, runtime-async) - #421
@@ -40,6 +39,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.26.2691
 - Dependencies - Updated Meziantou.Analyzer to 3.0.340
 - Dependencies - Updated Philips.CodeAnalysis.MaintainabilityAnalyzers to 2.2.0
+- Dependencies - Updated Credfeto.Enumeration to 1.2.159.2554
 ### Deprecated
 ### Removed
 ### Deployment Changes
