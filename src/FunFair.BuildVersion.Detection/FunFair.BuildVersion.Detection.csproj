@@ -59,7 +59,7 @@
     <ProjectReference Include="../FunFair.BuildVersion.Interfaces/FunFair.BuildVersion.Interfaces.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Credfeto.Extensions.Linq" Version="1.0.165.2159" IncludeAssets="compile;runtime" />
+    <PackageReference Include="Credfeto.Extensions.Linq" Version="1.0.166.2220" IncludeAssets="compile;runtime" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AsyncFixer" Version="2.1.0" PrivateAssets="All" ExcludeAssets="runtime" />
