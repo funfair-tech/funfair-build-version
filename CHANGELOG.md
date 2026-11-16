@@ -35,11 +35,11 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Microsoft.Extensions to 11.0.0
 - Dependencies - Updated NuGet to 8.0.0
 - Dependencies - Updated Philips.CodeAnalysis.MaintainabilityAnalyzers to 2.2.0
-- Dependencies - Updated Credfeto.Enumeration to 1.2.159.2554
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.28.2699
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.166.2220
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.143.1843
 - Dependencies - Updated Meziantou.Analyzer to 3.0.341
+- Dependencies - Updated Credfeto.Enumeration to 1.2.160.2579
 ### Deprecated
 ### Removed
 ### Deployment Changes
