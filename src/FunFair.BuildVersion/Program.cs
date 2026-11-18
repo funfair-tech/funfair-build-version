@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using CommandLine;
+using FunFair.BuildVersion.Arguments;
 using FunFair.BuildVersion.Detection;
 using FunFair.BuildVersion.GitTagBuildNumber.Github;
 using FunFair.BuildVersion.Interfaces;
@@ -22,16 +22,41 @@ public static class Program
     private const int SUCCESS = 0;
     private const int ERROR = 1;
 
-    private static Task<int> NotParsedAsync(IEnumerable<Error> errors)
+    private static async ValueTask<int> RunAsync(ParseResult parsed)
+    {
+        if (parsed.Errors.Count != 0)
+        {
+            return NotParsed(parsed.Errors);
+        }
+
+        if (parsed.HelpRequested)
+        {
+            Console.WriteLine(OptionsParser.BuildHelpText());
+
+            return SUCCESS;
+        }
+
+        if (parsed.VersionRequested)
+        {
+            return SUCCESS;
+        }
+
+        return await ParsedOkAsync(parsed.Options);
+    }
+
+    private static int NotParsed(IReadOnlyList<string> errors)
     {
         Console.WriteLine("Errors:");
 
-        foreach (Error error in errors)
+        foreach (string error in errors)
         {
-            Console.WriteLine($" * {error.Tag.GetName()}");
+            Console.WriteLine($" * {error}");
         }
 
-        return Task.FromResult(ERROR);
+        Console.WriteLine();
+        Console.WriteLine(OptionsParser.BuildHelpText());
+
+        return ERROR;
     }
 
     private static async Task<int> ParsedOkAsync(Options options)
@@ -120,11 +145,7 @@ public static class Program
         {
             Console.WriteLine($"{VersionInformation.Product} {VersionInformation.Version}");
 
-            using Parser parser = new(settings => settings.HelpWriter = Console.Out);
-
-            return await parser
-                .ParseArguments<Options>(args)
-                .MapResult(parsedFunc: ParsedOkAsync, notParsedFunc: NotParsedAsync);
+            return await RunAsync(OptionsParser.Parse(args));
         }
         catch (Exception exception)
         {
