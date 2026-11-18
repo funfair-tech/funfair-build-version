@@ -40,6 +40,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.144.1853
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.167.2236
 - Dependencies - Updated Credfeto.Enumeration to 1.2.161.2590
+- Publish buildversion as a native AOT, trimmed dotnet tool
 ### Deprecated
 ### Removed
 ### Deployment Changes
