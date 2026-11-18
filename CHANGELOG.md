@@ -13,6 +13,8 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Security
 ### Added
 - Added a --self-test command-line switch to buildversion that proves the tool can start (loads native dependencies and builds the service provider) without doing any real work, exiting 0 on success or 1 with a one-line reason on stderr (#426)
+- buildversion is now published as a native AOT tool package for linux-x64, giving faster startup with no runtime install needed on linux runners
+- A framework-dependent 'any' tool package is still published as a fallback for platforms other than linux-x64, since native AOT cannot be cross-compiled
 ### Fixed
 - Fixed backslash path separators in ProjectReference paths to satisfy the msbuild-path-separator check
 - Build number tag creation now re-reads the latest build-number tag and moves to the next free number when the number is already taken (HTTP 422), instead of retrying the same number, so concurrent builds no longer keep colliding on it (#408)
@@ -40,7 +42,9 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated Credfeto.Version.Information.Generator to 1.0.144.1853
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.167.2236
 - Dependencies - Updated Credfeto.Enumeration to 1.2.161.2590
-- Publish buildversion as a native AOT, trimmed dotnet tool
+- Removed the CommandLineParser dependency and replaced it with a trim-safe argument parser so the tool can be trimmed and published as native AOT; --help now exits 0
+- The nuget-publish action now packs the native AOT linux-x64 tool package and the framework-dependent fallback package
+- README updated to describe the native AOT linux-x64 package, the fallback package and the new command-line behaviour
 ### Deprecated
 ### Removed
 ### Deployment Changes
