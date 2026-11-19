@@ -79,14 +79,24 @@ Tag restrictions
 ### Command line arguments
 
 ```text
-  -x, --WarningsAsErrors    (Default: false) Whether warnings should be errors
-  -b, --BuildNumber         (Default: -1) The build number (use BUILD_NUMBER envrionment variable)
-  -s, --ReleaseSuffix       (Default: ) The release suffix
-  -p, --Package             (Default: ) The package being released
-  --self-test               (Default: false) Check the tool can start, without touching the repository, and exit
-  --help                    Display this help screen.
-  --version                 Display version information.
+  -x, --WarningsAsErrors    Whether warnings should be errors
+  -b, --BuildNumber         The build number
+  -s, --ReleaseSuffix       The release suffix
+  -p, --Package             The package being released
+  -t, --GithubToken         Github access token
+  -f, --TagPrefix           Git tag prefix
+  --self-test               Check the tool can start, without touching the repository, and exit
+  --help                    Display this help screen
+  --version                 Display version information
 ```
+
+Values can be given as the next argument (``--BuildNumber 272``, ``-b 272``), after ``=`` for long names (``--BuildNumber=272``) or attached to a short name (``-b272``). Option names are case-sensitive, and each option can be given only once.
+
+When ``--BuildNumber`` is not given, the build number is read from the ``BUILD_NUMBER`` environment variable.
+
+### Supported platforms
+
+The tool is published as a native AOT executable for ``linux-x64``, so it starts without the .NET runtime on that platform. Every other platform installs the framework-dependent package, which needs the .NET runtime.
 
 #### Checking the tool can start
 
