@@ -12,17 +12,17 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ## [Unreleased]
 ### Security
 ### Added
-- Added a --self-test command-line switch to buildversion that proves the tool can start (loads native dependencies and builds the service provider) without doing any real work, exiting 0 on success or 1 with a one-line reason on stderr (#426)
-- buildversion is now published as a native AOT tool package for linux-x64, giving faster startup with no runtime install needed on linux runners
-- A framework-dependent 'any' tool package is still published as a fallback for platforms other than linux-x64, since native AOT cannot be cross-compiled
+- Added a --self-test switch that checks buildversion can start, exiting 0 or 1 with a reason (#426)
+- buildversion is now published as a native AOT tool package for linux-x64 for faster startup
+- A framework-dependent 'any' tool package is still published as a fallback for other platforms
 ### Fixed
-- Fixed backslash path separators in ProjectReference paths to satisfy the msbuild-path-separator check
-- Build number tag creation now re-reads the latest build-number tag and moves to the next free number when the number is already taken (HTTP 422), instead of retrying the same number, so concurrent builds no longer keep colliding on it (#408)
-- Renamed the BuildNumberEnvVar test constant to BUILD_NUMBER_ENV_VAR to satisfy the IDE1006 naming rule (#405)
+- Fixed backslash path separators in ProjectReference paths (msbuild-path-separator check)
+- Build number tag creation moves to the next free number when a number is already taken (#408)
+- Renamed BuildNumberEnvVar test constant to BUILD_NUMBER_ENV_VAR for the IDE1006 rule (#405)
 ### Changed
-- Switched test projects from xunit.v3.mtp-v2 to the Native AOT-compatible xunit.v3.aot.mtp-v2 and bumped FunFair.Test.Common/FunFair.Test.Source.Generator to 6.4.0.2617
+- Switched test projects to xunit.v3.aot.mtp-v2 and bumped FunFair.Test packages to 6.4.0.2617
 - Dependencies - Updated CSharpIsNullAnalyzer to 0.2.19
-- Restricted NuGet PackageReference asset flow (IncludeAssets) on non-analyzer packages to reduce build-time supply-chain risk, per meziantou.net guidance on limiting what NuGet packages can do
+- Restricted NuGet IncludeAssets on non-analyzer packages to reduce build-time supply-chain risk
 - Dependencies - Updated Microsoft.Sbom.Targets to 4.1.13
 - Dependencies - Updated Microsoft.VisualStudio.Threading.Analyzers to 18.12.1
 - Dependencies - Updated Roslynator.Analyzers to 5.0.1
@@ -43,9 +43,9 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated FunFair.CodeAnalysis to 7.2.30.2708
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.168.2245
 - Publish buildversion as a native AOT, trimmed dotnet tool
-- Removed the CommandLineParser dependency and replaced it with a trim-safe argument parser so the tool can be trimmed and published as native AOT; --help now exits 0
-- The nuget-publish action now packs the native AOT linux-x64 tool package and the framework-dependent fallback package
-- README updated to describe the native AOT linux-x64 package, the fallback package and the new command-line behaviour
+- Replaced CommandLineParser with a trim-safe argument parser for native AOT; --help now exits 0
+- The nuget-publish action now packs the native AOT linux-x64 and framework-dependent packages
+- README describes the native AOT linux-x64 package, the fallback and new command-line behaviour
 ### Deprecated
 ### Removed
 ### Deployment Changes
@@ -56,7 +56,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [6.2.19] - 2026-08-19
 ### Security
-- Updated Microsoft.Extensions packages to 10.0.9 and dropped .NET 9 support to resolve CVE-2026-32175, CVE-2026-32178, and CVE-2026-42899
+- Microsoft.Extensions 10.0.9, dropped .NET 9: CVE-2026-32175, CVE-2026-32178, CVE-2026-42899
 ### Added
 - Added unit tests for FunFair.BuildVersion to increase code coverage to 100%
 - Added unit tests for FunFair.BuildVersion.GitTagBuildNumber to increase code coverage to 100%
@@ -78,7 +78,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 - Dependencies - Updated Philips.CodeAnalysis.DuplicateCodeAnalyzer to 2.0.0
 - Dependencies - Updated Philips.CodeAnalysis.MaintainabilityAnalyzers to 2.0.0
 - Dependencies - Updated Credfeto.Extensions.Linq to 1.0.158.1892
-- Removed InternalsVisibleTo usage from FunFair.BuildVersion and FunFair.BuildVersion.GitTagBuildNumber, widening the public surface of Program, GitUrlProtocolRegex and the BuildTagNumber HTTP test seam so tests no longer rely on cross-assembly internals access
+- Removed InternalsVisibleTo from FunFair.BuildVersion and GitTagBuildNumber; widened test seams
 - Dependencies - Updated LibGit2Sharp to 0.32.0
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.32.0.713
 - Dependencies - Updated NSubstitute to 6.2.0
@@ -408,7 +408,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [3.2.0] - 2021-08-17
 ### Fixed
-- Pre-release tags that start with a number should strip all the leading digits so compatible with nuget.
+- Pre-release tags starting with a number strip all leading digits so compatible with nuget.
 ### Changed
 - FF-1429 - Updated Microsoft.Extensions to 5.0.2
 - FF-1429 - Updated TeamCity.VSTest.TestAdapter to 1.0.26
