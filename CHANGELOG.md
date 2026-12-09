@@ -32,7 +32,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Dependencies - Updated xunit.analyzers to 2.3.0
 - Dependencies - Updated xunit.v3 to 4.0.3
 - Updated to .NET 11 (net11.0, global.json SDK, runtime-async) - #421
-- SDK - Updated DotNet SDK to 11.0.100
 - Dependencies - Updated SonarAnalyzer.CSharp to 10.36.0.15337
 - Dependencies - Updated Microsoft.Extensions to 11.0.0
 - Dependencies - Updated NuGet to 8.0.0
@@ -46,6 +45,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - Replaced CommandLineParser with a trim-safe argument parser for native AOT; --help now exits 0
 - The nuget-publish action now packs the native AOT linux-x64 and framework-dependent packages
 - README describes the native AOT linux-x64 package, the fallback and new command-line behaviour
+- SDK - Updated DotNet SDK to 11.0.101
 ### Deprecated
 ### Removed
 ### Deployment Changes
