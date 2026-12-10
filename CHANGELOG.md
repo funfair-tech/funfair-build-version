@@ -12,6 +12,18 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ## [Unreleased]
 ### Security
 ### Added
+### Fixed
+### Changed
+### Deprecated
+### Removed
+### Deployment Changes
+
+<!--
+Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
+-->
+
+## [6.2.20] - 2026-12-10
+### Added
 - Added a --self-test switch that checks buildversion can start, exiting 0 or 1 with a reason (#426)
 - buildversion is now published as a native AOT tool package for linux-x64 for faster startup
 - A framework-dependent 'any' tool package is still published as a fallback for other platforms
@@ -46,13 +58,6 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 - The nuget-publish action now packs the native AOT linux-x64 and framework-dependent packages
 - README describes the native AOT linux-x64 package, the fallback and new command-line behaviour
 - SDK - Updated DotNet SDK to 11.0.101
-### Deprecated
-### Removed
-### Deployment Changes
-
-<!--
-Releases that have at least been deployed to staging, BUT NOT necessarily released to live.  Changes should be moved from [Unreleased] into here as they are merged into the appropriate release branch
--->
 
 ## [6.2.19] - 2026-08-19
 ### Security
