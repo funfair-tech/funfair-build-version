@@ -51,7 +51,7 @@ public static class OptionsParser
         new(
             ShortName: 't',
             LongName: "GithubToken",
-            HelpText: "Github access token",
+            HelpText: "Github access token (default: BUILDVERSION_GITHUB_TOKEN, then GITHUB_TOKEN environment variable)",
             TakesValue: true,
             Apply: static (options, value) => options with { GithubToken = value }
         ),
