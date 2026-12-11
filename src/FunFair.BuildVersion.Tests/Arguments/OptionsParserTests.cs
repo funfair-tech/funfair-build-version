@@ -97,6 +97,24 @@ public sealed class OptionsParserTests : TestBase
         Assert.Equal(expected: new() { WarningsAsErrors = true }, actual: options);
     }
 
+    [Theory]
+    [InlineData("--BuildNumberTimeout 30")]
+    [InlineData("--BuildNumberTimeout=30")]
+    public static void BuildNumberTimeoutIsParsed(string commandLine)
+    {
+        Options options = ParseSuccessfully(commandLine);
+
+        Assert.Equal(expected: new() { BuildNumberTimeoutMinutes = 30 }, actual: options);
+    }
+
+    [Fact]
+    public void BuildNumberTimeoutDefaultsToFifteenMinutes()
+    {
+        ParseResult result = OptionsParser.Parse([]);
+
+        Assert.Equal(expected: 15, actual: result.Options.BuildNumberTimeoutMinutes);
+    }
+
     [Fact]
     public void SelfTestIsParsed()
     {
@@ -117,7 +135,9 @@ public sealed class OptionsParserTests : TestBase
     [Fact]
     public void AllOptionsCanBeCombined()
     {
-        Options options = ParseSuccessfully("-x -b 42 -s rc -p mypkg -t ghtoken -f v --self-test");
+        Options options = ParseSuccessfully(
+            "-x -b 42 -s rc -p mypkg -t ghtoken -f v --BuildNumberTimeout 5 --self-test"
+        );
 
         Assert.Equal(
             expected: new()
@@ -128,6 +148,7 @@ public sealed class OptionsParserTests : TestBase
                 Package = "mypkg",
                 GithubToken = "ghtoken",
                 GitTagPrefix = "v",
+                BuildNumberTimeoutMinutes = 5,
                 SelfTest = true,
             },
             actual: options
@@ -168,6 +189,9 @@ public sealed class OptionsParserTests : TestBase
     [InlineData("Option --WarningsAsErrors does not take a value", "--WarningsAsErrors=true")]
     [InlineData("Option --WarningsAsErrors does not take a value", "-xtrue")]
     [InlineData("Option --self-test does not take a value", "--self-test=yes")]
+    [InlineData("Option --BuildNumberTimeout has an invalid value: 0", "--BuildNumberTimeout 0")]
+    [InlineData("Option --BuildNumberTimeout has an invalid value: -5", "--BuildNumberTimeout=-5")]
+    [InlineData("Option --BuildNumberTimeout has an invalid value: ten", "--BuildNumberTimeout ten")]
     public static void InvalidArgumentsGiveSingleError(string expectedError, string commandLine)
     {
         ParseResult result = OptionsParser.Parse(SplitArguments(commandLine));
@@ -191,6 +215,7 @@ public sealed class OptionsParserTests : TestBase
     [InlineData("-p, --Package")]
     [InlineData("-t, --GithubToken")]
     [InlineData("-f, --TagPrefix")]
+    [InlineData("--BuildNumberTimeout")]
     [InlineData("--self-test")]
     [InlineData("--help")]
     [InlineData("--version")]

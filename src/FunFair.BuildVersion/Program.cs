@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using FunFair.BuildVersion.Arguments;
 using FunFair.BuildVersion.Detection;
+using FunFair.BuildVersion.GitTagBuildNumber.Exceptions;
 using FunFair.BuildVersion.GitTagBuildNumber.Github;
 using FunFair.BuildVersion.Interfaces;
 using FunFair.BuildVersion.Publishers;
@@ -21,6 +22,8 @@ public static class Program
 {
     private const int SUCCESS = 0;
     private const int ERROR = 1;
+    private const int ALLOCATION_TIMED_OUT = 3;
+    private const int ALLOCATION_PERMANENT_FAILURE = 4;
 
     private static async ValueTask<int> RunAsync(ParseResult parsed)
     {
@@ -128,6 +131,7 @@ public static class Program
 
                     int buildNumber = await BuildTagNumber.GetNextBuildNumberAsync(
                         context: context,
+                        allocationTimeout: TimeSpan.FromMinutes(options.BuildNumberTimeoutMinutes),
                         cancellationToken: cancellationToken
                     );
 
@@ -149,21 +153,34 @@ public static class Program
         }
         catch (Exception exception)
         {
-            Console.WriteLine($"ERROR: {exception.Message}");
-            Console.WriteLine($"ERROR: {exception.GetType().FullName}");
-            Console.WriteLine($"ERROR: {exception.StackTrace}");
+            WriteError(exception);
 
             Exception? inner = exception.InnerException;
 
             if (inner is not null)
             {
-                Console.WriteLine($"ERROR: {inner.Message}");
-                Console.WriteLine($"ERROR: {inner.GetType().FullName}");
-                Console.WriteLine($"ERROR: {inner.StackTrace}");
+                WriteError(inner);
             }
 
-            return ERROR;
+            return ToExitCode(exception);
         }
+    }
+
+    public static int ToExitCode(Exception exception)
+    {
+        return exception switch
+        {
+            BuildNumberAllocationTimedOutException => ALLOCATION_TIMED_OUT,
+            BuildNumberAllocationPermanentFailureException => ALLOCATION_PERMANENT_FAILURE,
+            _ => ERROR,
+        };
+    }
+
+    private static void WriteError(Exception exception)
+    {
+        Console.WriteLine($"ERROR: {exception.Message}");
+        Console.WriteLine($"ERROR: {exception.GetType().FullName}");
+        Console.WriteLine($"ERROR: {exception.StackTrace}");
     }
 
     public static int RunSelfTest(Options options, Func<Options, IServiceProvider> serviceProviderFactory)

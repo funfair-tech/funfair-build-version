@@ -85,6 +85,7 @@ Tag restrictions
   -p, --Package             The package being released
   -t, --GithubToken         Github access token
   -f, --TagPrefix           Git tag prefix
+  --BuildNumberTimeout      Minutes to keep retrying Github build number allocation (default: 15)
   --self-test               Check the tool can start, without touching the repository, and exit
   --help                    Display this help screen
   --version                 Display version information
@@ -93,6 +94,23 @@ Tag restrictions
 Values can be given as the next argument (``--BuildNumber 272``, ``-b 272``), after ``=`` for long names (``--BuildNumber=272``) or attached to a short name (``-b272``). Option names are case-sensitive, and each option can be given only once.
 
 When ``--BuildNumber`` is not given, the build number is read from the ``BUILD_NUMBER`` environment variable.
+
+#### Github build number allocation
+
+When ``--GithubToken`` is given and the ``origin`` remote is a github.com repository, the build number is allocated from Github tags: the tool reads the highest existing ``build-number-`` tag and creates the next one. If several builds race for the same number, it keeps retrying until it succeeds or the allocation timeout expires:
+
+* ``--BuildNumberTimeout`` sets the timeout in minutes (a positive whole number). The default is 15 minutes.
+* Retries wait with exponential backoff (starting at 1 second, doubling, capped at 30 seconds) with random jitter, and never wait past the timeout.
+* When the number is already taken (HTTP 409 or 422), the latest tag is read again and the next attempt uses the higher of the latest build number plus one and the rejected number plus one.
+* Other transient errors (for example HTTP 429 or 5xx) retry the same number.
+* HTTP 400, 401, 403 and 404 when creating the tag, and HTTP 400, 401 and 403 when reading the tags, cannot be retried and fail immediately. (HTTP 404 when reading the tags means no build number tag exists yet, so numbering starts at 1.)
+
+Exit codes:
+
+* Exit code ``0``: the build version was produced.
+* Exit code ``1``: any other failure.
+* Exit code ``3``: a build number could not be allocated before the timeout expired.
+* Exit code ``4``: build number allocation failed with an error that cannot be retried (HTTP 400, 401, 403 or 404).
 
 ### Supported platforms
 

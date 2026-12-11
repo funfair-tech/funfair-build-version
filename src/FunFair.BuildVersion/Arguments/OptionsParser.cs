@@ -16,6 +16,7 @@ public static class OptionsParser
     private const string VERSION_OPTION = "--version";
     private const int HELP_LABEL_PADDING = 4;
 
+    // Sorted in help display order.
     private static readonly IReadOnlyList<OptionDefinition> Definitions =
     [
         new(
@@ -60,6 +61,19 @@ public static class OptionsParser
             HelpText: "Git tag prefix",
             TakesValue: true,
             Apply: static (options, value) => options with { GitTagPrefix = value }
+        ),
+        new(
+            ShortName: null,
+            LongName: "BuildNumberTimeout",
+            HelpText: "Minutes to keep retrying Github build number allocation (default: 15)",
+            TakesValue: true,
+            Apply: static (options, value) =>
+                TryParseInteger(value: value, out int minutes) && minutes > 0
+                    ? options with
+                    {
+                        BuildNumberTimeoutMinutes = minutes,
+                    }
+                    : null
         ),
         new(
             ShortName: null,
