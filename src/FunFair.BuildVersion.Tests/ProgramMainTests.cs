@@ -12,6 +12,9 @@ namespace FunFair.BuildVersion.Tests;
 [Collection("ProgramMainTests")]
 public sealed class ProgramMainTests : TestBase
 {
+    private const string BUILDVERSION_GITHUB_TOKEN_ENV_VAR = "BUILDVERSION_GITHUB_TOKEN";
+    private const string GITHUB_TOKEN_ENV_VAR = "GITHUB_TOKEN";
+
     private static readonly string[] UnrecognisedArgs = ["--definitely-not-a-valid-flag"];
     private static readonly string[] ValidBuildNumberArgs = ["--BuildNumber", "1"];
 
@@ -33,11 +36,29 @@ public sealed class ProgramMainTests : TestBase
     [Fact]
     public async ValueTask MainWithValidBuildNumber_InGitRepo_ReturnsSuccess()
     {
-        using ConsoleCapture capture = new();
+        string? previousBuildVersionToken = Environment.GetEnvironmentVariable(BUILDVERSION_GITHUB_TOKEN_ENV_VAR);
+        string? previousGithubToken = Environment.GetEnvironmentVariable(GITHUB_TOKEN_ENV_VAR);
 
-        int result = await FunFair.BuildVersion.Program.Main(ValidBuildNumberArgs);
+        try
+        {
+            // This runs in the real checkout, whose origin is on github.com: an ambient token would allocate a real tag.
+            Environment.SetEnvironmentVariable(variable: BUILDVERSION_GITHUB_TOKEN_ENV_VAR, value: null);
+            Environment.SetEnvironmentVariable(variable: GITHUB_TOKEN_ENV_VAR, value: null);
 
-        Assert.Equal(expected: 0, actual: result);
+            using ConsoleCapture capture = new();
+
+            int result = await FunFair.BuildVersion.Program.Main(ValidBuildNumberArgs);
+
+            Assert.Equal(expected: 0, actual: result);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable(
+                variable: BUILDVERSION_GITHUB_TOKEN_ENV_VAR,
+                value: previousBuildVersionToken
+            );
+            Environment.SetEnvironmentVariable(variable: GITHUB_TOKEN_ENV_VAR, value: previousGithubToken);
+        }
     }
 
     [Fact]

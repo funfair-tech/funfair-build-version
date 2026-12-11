@@ -226,6 +226,20 @@ public sealed class OptionsParserTests : TestBase
         Assert.Contains(expectedSubstring: label, actualString: helpText, comparisonType: StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("BUILDVERSION_GITHUB_TOKEN")]
+    [InlineData("GITHUB_TOKEN environment variable")]
+    public static void HelpTextMentionsGithubTokenEnvironmentVariable(string environmentVariable)
+    {
+        string helpText = OptionsParser.BuildHelpText();
+
+        Assert.Contains(
+            expectedSubstring: environmentVariable,
+            actualString: helpText,
+            comparisonType: StringComparison.Ordinal
+        );
+    }
+
     private static string[] SplitArguments(string commandLine)
     {
         return commandLine.Split(' ');

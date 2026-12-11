@@ -83,7 +83,7 @@ Tag restrictions
   -b, --BuildNumber         The build number
   -s, --ReleaseSuffix       The release suffix
   -p, --Package             The package being released
-  -t, --GithubToken         Github access token
+  -t, --GithubToken         Github access token (default: BUILDVERSION_GITHUB_TOKEN, then GITHUB_TOKEN environment variable)
   -f, --TagPrefix           Git tag prefix
   --BuildNumberTimeout      Minutes to keep retrying Github build number allocation (default: 15)
   --self-test               Check the tool can start, without touching the repository, and exit
@@ -97,7 +97,15 @@ When ``--BuildNumber`` is not given, the build number is read from the ``BUILD_N
 
 #### Github build number allocation
 
-When ``--GithubToken`` is given and the ``origin`` remote is a github.com repository, the build number is allocated from Github tags: the tool reads the highest existing ``build-number-`` tag and creates the next one. If several builds race for the same number, it keeps retrying until it succeeds or the allocation timeout expires:
+The Github token is taken from the first of these that is set and not blank, so it does not have to appear on the command line:
+
+1. ``--GithubToken``
+2. the ``BUILDVERSION_GITHUB_TOKEN`` environment variable
+3. the ``GITHUB_TOKEN`` environment variable
+
+Because ``GITHUB_TOKEN`` is used when nothing else is set, a job that exports it allocates the build number from Github tags even when ``--BuildNumber`` is given.
+
+When a Github token is found and the ``origin`` remote is a github.com repository, the build number is allocated from Github tags: the tool reads the highest existing ``build-number-`` tag and creates the next one. If several builds race for the same number, it keeps retrying until it succeeds or the allocation timeout expires:
 
 * ``--BuildNumberTimeout`` sets the timeout in minutes (a positive whole number). The default is 15 minutes.
 * Retries wait with exponential backoff (starting at 1 second, doubling, capped at 30 seconds) with random jitter, and never wait past the timeout.

@@ -25,6 +25,13 @@ public static class Program
     private const int ALLOCATION_TIMED_OUT = 3;
     private const int ALLOCATION_PERMANENT_FAILURE = 4;
 
+    // Sort order: precedence, highest first (first non-blank value wins)
+    private static readonly IReadOnlyList<string> GithubTokenEnvironmentVariables =
+    [
+        "BUILDVERSION_GITHUB_TOKEN",
+        "GITHUB_TOKEN",
+    ];
+
     private static async ValueTask<int> RunAsync(ParseResult parsed)
     {
         if (parsed.Errors.Count != 0)
@@ -108,7 +115,12 @@ public static class Program
         CancellationToken cancellationToken
     )
     {
-        if (!string.IsNullOrWhiteSpace(options.GithubToken))
+        string? githubToken = ResolveGithubToken(
+            options: options,
+            getEnvironmentVariable: Environment.GetEnvironmentVariable
+        );
+
+        if (!string.IsNullOrWhiteSpace(githubToken))
         {
             Remote? remote = repository.Network.Remotes["origin"];
 
@@ -123,7 +135,7 @@ public static class Program
                         ? ""
                         : options.GitTagPrefix.Trim().TrimEnd('-') + "-";
                     GitHubContext context = new(
-                        Token: options.GithubToken,
+                        Token: githubToken,
                         Repository: repo,
                         Sha: repository.Head.Tip.Sha,
                         Prefix: prefix
@@ -141,6 +153,18 @@ public static class Program
         }
 
         return FindBuildNumber(options.BuildNumber);
+    }
+
+    public static string? ResolveGithubToken(Options options, Func<string, string?> getEnvironmentVariable)
+    {
+        if (!string.IsNullOrWhiteSpace(options.GithubToken))
+        {
+            return options.GithubToken;
+        }
+
+        return GithubTokenEnvironmentVariables
+            .Select(getEnvironmentVariable)
+            .FirstOrDefault(static value => !string.IsNullOrWhiteSpace(value));
     }
 
     public static async Task<int> Main(params string[] args)
