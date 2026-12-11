@@ -4,7 +4,10 @@
     <File Path="../README.md" />
     <File Path="../.editorconfig" />
     <File Path="../.globalconfig" />
+    <File Path="FunFair.props" />
     <File Path="global.json" />
+    <File Path="NativeAot.props" />
+    <File Path="UnitTests.props" />
   </Folder>
   <Project Path="FunFair.BuildVersion.Detection.Tests/FunFair.BuildVersion.Detection.Tests.csproj" />
   <Project Path="FunFair.BuildVersion.Tests/FunFair.BuildVersion.Tests.csproj" />
