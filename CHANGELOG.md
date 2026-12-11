@@ -12,6 +12,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ## [Unreleased]
 ### Security
 ### Added
+- Support reading GitHub token from BUILDVERSION_GITHUB_TOKEN or GITHUB_TOKEN env vars
 ### Fixed
 - Github build number allocation retries with backoff until a timeout (--BuildNumberTimeout)
 - Native AOT dotnet tool packing now produces linux-x64, any and pointer packages
