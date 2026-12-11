@@ -13,7 +13,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Security
 ### Added
 ### Fixed
-- TBD - to be finalized after review
+- Github build number allocation retries with backoff until a timeout (--BuildNumberTimeout)
 ### Changed
 ### Deprecated
 ### Removed
